@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f9b4d0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>My Diary</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%94%3C/text%3E%3C/svg%3E">
+<style>
+:root{--c0:#f07fae;--c1:#b04f7d;--c2:#fff4f8;--c3:#563747;--c4:#f0cbd9;--c5:#ffe6f0;--c6:#f9c9de;--c7:#f6b9d3;--c8:#fffafc;--c9:#f1b9d0;--c10:#a8507c;--c11:#ffd3e5;--c12:#f9b4d0;--c13:#eea4c3;--c14:#7d3558;--c15:#e8456f;--c16:#9b7183;--c17:#8b6c7b;--c18:#b02e55;--c19:#e8bfd0;--c20:#d1578b;--c21:#a73a6b;--c22:#ffc4dc;--c23:#ff93bf;--c24:#f2699f;--c25:#ff9cc5;--c26:#c5507f;--c27:#8a4768;--c28:#e3a9c1;--c29:#fde9f1;--c30:#f9d4e4;--c31:#fde3ee;--c32:#a43d5d;--c33:#e3a0b4;--c34:#ffeef2;--c35:#ffd8e1;--c36:#ffe6ec;--c37:#e1659a;--c38:#f5a4c6;--c39:#ffc3dc;--c40:#ffb3d3;--c41:#c4568a;--c42:#ffd0e2;--c43:#e07aa6;--c44:#d8528a;--c45:#fff9fb;--c46:#a07a8b;--c47:#fdeef4;--c48:#fbe0ec;--c49:#efc0d3;--c50:#9a7787;--c51:#f7dfe9;--hf:"Segoe Script","Ink Free","Brush Script MT",cursive;--pink:var(--c0);--deep:var(--c1);--pale:var(--c2);--ink:var(--c3);--line:var(--c4)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:15px/1.5 "Segoe UI Variable","Segoe UI",sans-serif;background:radial-gradient(circle at 15% 10%,#fff 0,transparent 35%),linear-gradient(135deg,var(--c5),var(--c6) 60%,var(--c7))}
+button{font:inherit;cursor:pointer}
+.win{max-width:1060px;margin:22px auto;background:color-mix(in srgb,var(--c8) 95%,transparent);border:1px solid var(--c9);border-radius:12px;box-shadow:0 24px 60px color-mix(in srgb,var(--c10) 25%,transparent);overflow:hidden;position:relative;z-index:1}
+.tb{height:42px;display:flex;justify-content:space-between;align-items:center;padding-left:14px;background:linear-gradient(var(--c11),var(--c12));border-bottom:1px solid var(--c13);color:var(--c14);font-size:13px}
+.tb b{font-weight:600}.cap{display:flex;height:100%}
+.cap button{width:46px;border:0;background:transparent;color:var(--c14);font-size:14px}
+.cap button:hover{background:#ffffff80}.cap .cl:hover{background:var(--c15);color:#fff}
+main{padding:22px;min-height:560px}
+h1,h2{font-family:var(--hf);font-weight:400;color:var(--deep);margin:0 0 6px}
+h1{font-size:28px}h2{font-size:21px}
+.sub{font-size:12px;color:var(--c16)}.hint{font-size:12px;color:var(--c17)}.error{color:var(--c18);font-size:13px;min-height:20px}
+.hidden{display:none!important}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+label{display:block;font-size:13px;margin:12px 0 5px}
+input,textarea,select{width:100%;border:1px solid var(--c19);border-radius:8px;padding:10px;background:#fff;color:var(--ink);font:inherit;outline:0}
+input:focus,textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px color-mix(in srgb,var(--c0) 20%,transparent)}
+textarea{min-height:240px;resize:vertical}
+.gl{border:1px solid var(--c20);border-radius:9px;padding:9px 16px;color:#fff;font-weight:600;text-shadow:0 1px 1px color-mix(in srgb,var(--c21) 60%,transparent);
+ background:linear-gradient(var(--c22) 0%,var(--c23) 48%,var(--c24) 52%,var(--c25) 100%);box-shadow:inset 0 1px 0 #fffc,0 2px 5px color-mix(in srgb,var(--c26) 33%,transparent)}
+.gl:hover{filter:brightness(1.06)}.gl:active{transform:translateY(1px)}
+.gl.soft{color:var(--c27);text-shadow:0 1px 0 #fff;border-color:var(--c28);background:linear-gradient(#fff 0%,var(--c29) 48%,var(--c30) 52%,var(--c31) 100%)}
+.gl.del{color:var(--c32);text-shadow:0 1px 0 #fff;border-color:var(--c33);background:linear-gradient(#fff 0%,var(--c34) 48%,var(--c35) 52%,var(--c36) 100%)}
+.gl:disabled{opacity:.55}.big{font-size:17px;padding:12px 30px}
+.panel{background:var(--pale);border:1px solid var(--line);border-radius:14px;padding:24px;max-width:440px;margin:24px auto}
+.cover-wrap{text-align:center;padding:10px 0}
+.book{width:290px;height:370px;margin:6px auto 22px;display:flex;border-radius:8px 18px 18px 8px;box-shadow:12px 14px 30px color-mix(in srgb,var(--c10) 33%,transparent)}
+.spine{width:34px;border-radius:8px 0 0 8px;background:repeating-linear-gradient(var(--c37) 0 14px,var(--c38) 14px 16px)}
+.face{flex:1;border-radius:0 18px 18px 0;padding:28px 18px;border:3px double #fff;background:radial-gradient(circle at 20% 15%,#fff8 0,transparent 40%),repeating-linear-gradient(45deg,var(--c39) 0 12px,var(--c40) 12px 24px);position:relative}
+.face h1{font-size:34px;overflow-wrap:anywhere;line-height:1.1;margin:12px 0;color:#fff;text-shadow:0 2px 0 var(--c41),0 0 12px #fff}
+.face .sub{color:#fff;text-shadow:0 1px 0 var(--c41)}.bow{font-size:46px}
+.heartlock{position:absolute;right:-14px;top:52%;width:38px;height:38px;border-radius:50%;background:linear-gradient(#fff,var(--c42));border:2px solid var(--c43);color:var(--c44);font-size:20px;line-height:34px;box-shadow:0 2px 6px color-mix(in srgb,var(--c10) 40%,transparent)}
+.layout{display:grid;grid-template-columns:300px 1fr;gap:18px;margin-top:16px}
+.side{display:flex;flex-direction:column;gap:12px}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--c45);padding:12px}
+.cal .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:600;color:var(--deep)}
+.cal .hd button{border:0;background:var(--c31);border-radius:6px;width:28px;height:26px;color:var(--deep)}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.dow{font-size:11px;color:var(--c46)}
+.day{border:1px solid transparent;border-radius:8px;background:transparent;color:var(--ink);height:30px;padding:0;position:relative}
+.day:hover{background:var(--c31)}.day.has{font-weight:700;color:var(--deep)}
+.day.has::after{content:"♥";position:absolute;left:0;right:0;bottom:-3px;font-size:8px;color:var(--pink)}
+.day.today{border-color:var(--pink)}.day.sel{background:var(--pink);color:#fff}
+.list{max-height:300px;overflow:auto}
+.entry{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);border:1px solid transparent;margin:3px 0;padding:8px 10px;border-radius:9px}
+.entry:hover{background:var(--c47)}.entry.active{background:var(--c48);border-color:var(--c49)}
+.entry small{display:block;color:var(--c50)}
+.editor{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff;
+ background-image:repeating-linear-gradient(transparent 0 31px,var(--c51) 31px 32px)}
+.editor input,.editor textarea{background:#ffffffd9}.editor input{margin-bottom:10px}
+.editor textarea{line-height:32px}
+.empty{color:var(--c50);text-align:center;padding:35px 10px}
+.chip{display:inline-block;background:var(--c48);border-radius:20px;padding:2px 10px;font-size:12px;cursor:pointer}
+#modal{position:fixed;inset:0;background:color-mix(in srgb,var(--c3) 67%,transparent);display:flex;align-items:center;justify-content:center;z-index:50;padding:14px}
+#mbox{background:var(--pale);border:1px solid var(--line);border-radius:14px;padding:22px;width:100%;max-width:430px;box-shadow:0 20px 50px #0004}
+.spk{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.spk span{position:absolute;color:#fff;text-shadow:0 0 6px var(--c0);animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.spk span{animation:none;opacity:.6}}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.win{margin:0;border-radius:0}main{padding:14px}}
+html.native .tb{display:none!important}
+body{padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+</style>
+</head>
+<body>
+<div class="spk" id="spk" aria-hidden="true"></div>
+<div class="win">
+<div class="tb"><div><span id="tbIco">📔</span> <b id="tbName">My Diary</b> <span class="sub">— Personal Journal</span></div>
+<div class="cap"><button id="fs" title="Full screen" aria-label="Full screen">▢</button><button id="x" class="cl" title="Lock and close" aria-label="Lock and close">✕</button></div></div>
+<main>
+
+<section id="cover" class="cover-wrap">
+<div class="book"><div class="spine"></div><div class="face"><div class="bow" id="cvIco">📔</div><h1 id="cvName">My Diary</h1><div class="sub" id="cvTag"></div><div class="heartlock">♡</div></div></div>
+<div class="row" style="justify-content:center"><button id="open" class="gl big">Open my diary ♡</button><button class="gl soft cust">⚙ Customize</button></div>
+</section>
+
+<section id="lock" class="panel hidden">
+<h1 id="lockTitle">Welcome back ♡</h1>
+<p id="lockText">Enter your diary password to unlock your entries.</p>
+<label for="password">Password</label><input id="password" type="password" autocomplete="off" placeholder="Your password">
+<div id="cWrap" class="hidden"><label for="confirm">Confirm password</label><input id="confirm" type="password" autocomplete="off" placeholder="Type it again">
+<label for="hintIn">Password hint (stored unencrypted, so don't give the password away)</label><input id="hintIn" type="text" maxlength="120" placeholder="e.g. a riddle only you understand"></div>
+<div class="row" style="margin-top:14px"><button id="unlock" class="gl">Unlock diary</button><button id="create" class="gl hidden">Create diary</button><button id="hintBtn" class="gl soft">💡 Hint</button></div>
+<div id="hintText" class="hint" style="margin-top:8px"></div>
+<div id="lockError" class="error" role="status"></div>
+<div class="row"><button class="gl soft cust">⚙ Customize</button><label class="gl soft" for="restoreLock" style="margin:0">Restore backup</label><input id="restoreLock" type="file" accept="application/json,.json" class="hidden"></div>
+<p class="hint">Your entries are encrypted in this browser. If you forget your password, they cannot be recovered.</p>
+</section>
+
+<section id="app" class="hidden">
+<div class="row" style="justify-content:space-between"><div><h1>Your diary ♡</h1><div class="sub" id="count">0 entries</div></div>
+<div class="row"><button id="newEntry" class="gl">＋ New entry</button><button class="gl soft cust">⚙</button><button id="lockNow" class="gl soft">🔒 Lock</button></div></div>
+<div class="layout">
+<aside class="side">
+<div class="card"><input id="search" type="search" placeholder="🔍 Search entries..."><div id="filterNote" style="margin-top:8px"></div></div>
+<div class="card cal"><div class="hd"><button id="prev" aria-label="Previous month">‹</button><span id="calTitle"></span><button id="next" aria-label="Next month">›</button></div><div class="grid" id="calGrid"></div></div>
+<div class="card"><div class="sub">YOUR ENTRIES</div><div class="list" id="entryList"></div></div>
+</aside>
+<section class="editor" id="editor"></section>
+</div>
+<div class="row" style="margin-top:16px"><button id="backup" class="gl soft">Download encrypted backup</button><label class="gl soft" for="restore" style="margin:0">Restore backup</label><input id="restore" type="file" accept="application/json,.json" class="hidden"><button id="chpw" class="gl soft">🔑 Change password</button></div>
+<p class="hint">Entries save automatically. Backups are encrypted too, so keep them somewhere safe. Locking the diary hides it; closing the window also locks it.</p>
+</section>
+</main></div>
+<div id="modal" class="hidden"><div id="mbox"></div></div>
+
+<script>
+const NATIVE=!!(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform());if(NATIVE)document.documentElement.classList.add("native");
+const $=id=>document.getElementById(id);
+const STORE="elina_diary_encrypted_v1",HINT="elina_diary_hint_v1",OLD_ITER=250000,NEW_ITER=600000;
+let key=null,kdf=null,entries=[],selected=null,filterDay=null,query="",calMonth=new Date(),saveTimer=null,dirty=false,chain=Promise.resolve();
+const enc=new TextEncoder(),dec=new TextDecoder();
+const pad=n=>String(n).padStart(2,"0"),lk=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const dayOf=e=>e.date||lk(new Date(e.created));
+const fmt=t=>new Date(t).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"});
+function b64(buf){const b=new Uint8Array(buf);let s="";for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode.apply(null,b.subarray(i,i+8192));return btoa(s)}
+function un64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+async function derive(pw,salt,iter){
+ const m=await crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveKey"]);
+ return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:iter,hash:"SHA-256"},m,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);
+}
+async function encryptData(data,k=key){const iv=crypto.getRandomValues(new Uint8Array(12));const c=await crypto.subtle.encrypt({name:"AES-GCM",iv},k,enc.encode(JSON.stringify(data)));return{iv:b64(iv),cipher:b64(c)}}
+async function decryptData(r,k=key){return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:un64(r.iv)},k,un64(r.cipher))))}
+function persist(){chain=chain.then(async()=>{const r=await encryptData(entries);localStorage.setItem(STORE,JSON.stringify({salt:b64(kdf.salt),iter:kdf.iter,...r}))}).catch(()=>status("⚠ Couldn't save!"));return chain}
+async function flushSave(){clearTimeout(saveTimer);if(dirty){dirty=false;await persist()}else await chain}
+function status(t){const s=$("saveState");if(s)s.textContent=t}
+
+/* ---------- dialogs ---------- */
+function ask({title,text="",fields=[],ok="OK",cancel="Cancel",danger,check}){return new Promise(res=>{
+ const box=$("mbox");box.innerHTML="";const h=document.createElement("h2");h.textContent=title;const p=document.createElement("p");p.textContent=text;box.append(h,p);
+ const ins={};fields.forEach(f=>{const l=document.createElement("label");l.textContent=f.label;const i=document.createElement("input");i.type=f.type||"password";i.autocomplete="off";i.value=f.value||"";ins[f.id]=i;box.append(l,i)});
+ const err=document.createElement("div");err.className="error";const row=document.createElement("div");row.className="row";
+ const okb=document.createElement("button"),cb=document.createElement("button");okb.className="gl"+(danger?" del":"");cb.className="gl soft";okb.textContent=ok;cb.textContent=cancel;row.append(okb,cb);box.append(err,row);
+ const done=v=>{$("modal").classList.add("hidden");res(v)};
+ const submit=async()=>{const v={};for(const k in ins)v[k]=ins[k].value;okb.disabled=true;err.textContent="";
+  if(check){const m=await check(v);if(m){err.textContent=m;okb.disabled=false;return}}done(v)};
+ okb.onclick=submit;cb.onclick=()=>done(null);
+ box.onkeydown=e=>{if(e.key==="Escape")done(null);else if(e.key==="Enter"&&e.target.tagName==="INPUT")submit()};
+ $("modal").classList.remove("hidden");(Object.values(ins)[0]||cb).focus();
+})}
+
+/* ---------- screens ---------- */
+function setupLock(msg=""){
+ const ex=!!localStorage.getItem(STORE);
+ $("cover").classList.add("hidden");$("app").classList.add("hidden");$("lock").classList.remove("hidden");
+ $("unlock").classList.toggle("hidden",!ex);$("create").classList.toggle("hidden",ex);$("cWrap").classList.toggle("hidden",ex);$("hintBtn").classList.toggle("hidden",!ex);
+ $("lockTitle").textContent=ex?"Welcome back ♡":"Create your diary ♡";
+ $("lockText").textContent=ex?"Enter your diary password to unlock your entries.":"Choose a password to protect your diary.";
+ ["password","confirm","hintIn"].forEach(i=>$(i).value="");$("hintText").textContent="";$("lockError").textContent=msg;$("password").focus();
+}
+function showApp(){$("cover").classList.add("hidden");$("lock").classList.add("hidden");$("app").classList.remove("hidden");calMonth=new Date();refresh();if(!selected)emptyEditor()}
+function emptyEditor(){$("editor").innerHTML='<div class="empty">'+(entries.length?"Choose an entry or create a new one ♡":"Your first page is waiting ♡")+"</div>"}
+async function lockNow(){await flushSave();key=null;kdf=null;entries=[];selected=null;filterDay=null;query="";$("search").value="";setupLock()}
+
+/* ---------- list, search, calendar ---------- */
+function refresh(){renderCal();renderList()}
+function renderCal(){
+ const y=calMonth.getFullYear(),m=calMonth.getMonth();$("calTitle").textContent=calMonth.toLocaleDateString(undefined,{month:"long",year:"numeric"});
+ const cnt={};entries.forEach(e=>{const k=dayOf(e);cnt[k]=(cnt[k]||0)+1});
+ const g=$("calGrid");g.innerHTML="";"SMTWTFS".split("").forEach(d=>{const s=document.createElement("span");s.className="dow";s.textContent=d;g.append(s)});
+ const first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate(),today=lk(new Date());
+ for(let i=0;i<first;i++)g.append(document.createElement("span"));
+ for(let d=1;d<=n;d++){const k=y+"-"+pad(m+1)+"-"+pad(d),b=document.createElement("button");b.textContent=d;
+  b.className="day"+(cnt[k]?" has":"")+(k===today?" today":"")+(k===filterDay?" sel":"");if(cnt[k])b.title=cnt[k]+(cnt[k]>1?" entries":" entry");
+  b.onclick=()=>{filterDay=filterDay===k?null:k;refresh()};g.append(b)}
+}
+function renderList(){
+ const q=query.trim().toLowerCase();
+ const shown=entries.filter(e=>(!filterDay||dayOf(e)===filterDay)&&(!q||((e.title||"")+" "+(e.body||"")).toLowerCase().includes(q))).sort((a,b)=>b.updated-a.updated);
+ $("count").textContent=(shown.length===entries.length?entries.length:shown.length+" of "+entries.length)+" "+(entries.length===1?"entry":"entries");
+ const fn=$("filterNote");fn.innerHTML="";
+ if(filterDay){const c=document.createElement("span");c.className="chip";c.textContent="📅 "+filterDay+" ✕";c.onclick=()=>{filterDay=null;refresh()};fn.append(c)}
+ const list=$("entryList");list.innerHTML="";
+ shown.forEach(e=>{const b=document.createElement("button");b.className="entry"+(e.id===selected?" active":"");
+  const t=document.createElement("span");t.textContent=e.title||"Untitled entry";const s=document.createElement("small");s.textContent=dayOf(e)+" · edited "+fmt(e.updated);
+  b.append(t,s);b.onclick=()=>openEntry(e.id);list.append(b)});
+ if(!shown.length)list.innerHTML='<div class="empty">'+(entries.length?"Nothing found ♡":"No entries yet ♡")+"</div>";
+ if(!entries.length&&!selected)emptyEditor();
+}
+
+/* ---------- editor ---------- */
+function openEntry(id,focus){
+ const e=entries.find(x=>x.id===id);if(!e)return;selected=id;renderList();
+ const ed=$("editor");ed.innerHTML="";
+ const title=document.createElement("input");title.placeholder="Entry title";title.value=e.title;
+ const date=document.createElement("input");date.type="date";date.value=dayOf(e);date.style.maxWidth="190px";
+ const body=document.createElement("textarea");body.placeholder="Write whatever is on your mind...";body.value=e.body;
+ const meta=document.createElement("div");meta.className="hint";meta.textContent="Created "+fmt(e.created);
+ const mod=document.createElement("div");mod.className="hint";mod.textContent="Last modified "+fmt(e.updated);
+ const st=document.createElement("div");st.className="hint";st.id="saveState";
+ const row=document.createElement("div");row.className="row";row.style.marginTop="10px";
+ const sv=document.createElement("button");sv.className="gl";sv.textContent="Save now";
+ const dl=document.createElement("button");dl.className="gl del";dl.textContent="Delete entry";
+ const touch=()=>{e.updated=Date.now();mod.textContent="Last modified "+fmt(e.updated);status("Saving…");dirty=true;clearTimeout(saveTimer);
+  saveTimer=setTimeout(async()=>{dirty=false;await persist();status("Saved ✓ "+new Date().toLocaleTimeString());refresh()},700)};
+ title.oninput=()=>{e.title=title.value;touch()};body.oninput=()=>{e.body=body.value;touch()};
+ date.onchange=()=>{if(date.value){e.date=date.value;touch()}};
+ sv.onclick=async()=>{await flushSave();status("Saved ✓ "+new Date().toLocaleTimeString());refresh()};
+ dl.onclick=async()=>{
+  if(!await ask({title:"Delete this entry?",text:"“"+(e.title||"Untitled entry")+"” will be permanently deleted. This cannot be undone.",ok:"Delete entry",danger:true}))return;
+  await flushSave();entries=entries.filter(x=>x.id!==id);selected=null;await persist();emptyEditor();refresh()};
+ row.append(sv,dl);ed.append(date,title,body,meta,mod,st,row);if(focus)title.focus();
+}
+$("newEntry").onclick=async()=>{
+ const now=Date.now(),e={id:crypto.randomUUID(),title:"",body:"",created:now,updated:now,date:filterDay||lk(new Date())};
+ await flushSave();entries.push(e);selected=e.id;await persist();refresh();openEntry(e.id,true);
+};
+$("search").oninput=ev=>{query=ev.target.value;renderList()};
+$("prev").onclick=()=>{calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()-1,1);renderCal()};
+$("next").onclick=()=>{calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()+1,1);renderCal()};
+
+/* ---------- login ---------- */
+$("open").onclick=()=>setupLock();
+$("hintBtn").onclick=()=>{$("hintText").textContent="💡 "+(localStorage.getItem(HINT)||"No hint was saved.")};
+$("unlock").onclick=async()=>{
+ const pw=$("password").value;if(!pw)return $("lockError").textContent="Enter your password first.";
+ const stored=localStorage.getItem(STORE);if(!stored)return $("lockError").textContent="No diary exists yet.";
+ try{const rec=JSON.parse(stored),salt=un64(rec.salt),iter=rec.iter||OLD_ITER;
+  const k=await derive(pw,salt,iter);const data=await decryptData(rec,k);key=k;kdf={salt,iter};entries=data;selected=null;showApp();
+ }catch(e){key=null;$("lockError").textContent="That password didn't unlock the diary."}
+};
+$("create").onclick=async()=>{
+ try{
+  if(!crypto.subtle)return $("lockError").textContent="Encryption isn't available here. Use a current version of Edge or Chrome.";
+  if(localStorage.getItem(STORE))return setupLock();
+  const pw=$("password").value,c=$("confirm").value,h=$("hintIn").value.trim();
+  if(pw.length<8)return $("lockError").textContent="Use at least 8 characters for your password.";
+  if(pw!==c)return $("lockError").textContent="The two passwords don't match.";
+  if(h&&h.toLowerCase().includes(pw.toLowerCase()))return $("lockError").textContent="The hint can't contain the password itself.";
+  const salt=crypto.getRandomValues(new Uint8Array(16));key=await derive(pw,salt,NEW_ITER);kdf={salt,iter:NEW_ITER};entries=[];selected=null;
+  await persist();if(h)localStorage.setItem(HINT,h);else localStorage.removeItem(HINT);showApp();
+ }catch(e){$("lockError").textContent="Couldn't create the diary in this browser."}
+};
+["password","confirm","hintIn"].forEach(i=>$(i).addEventListener("keydown",e=>{if(e.key==="Enter")($("create").classList.contains("hidden")?$("unlock"):$("create")).click()}));
+$("lockNow").onclick=lockNow;
+$("x").onclick=async()=>{await lockNow();window.close()};
+$("fs").onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
+
+/* ---------- password change ---------- */
+$("chpw").onclick=async()=>{
+ await flushSave();let nw;
+ const r=await ask({title:"Change password",text:"Your entries will be re-encrypted with the new password. Tip: download a backup first.",
+  fields:[{id:"old",label:"Current password"},{id:"n1",label:"New password (8+ characters)"},{id:"n2",label:"Confirm new password"},{id:"hint",label:"New password hint (optional)",type:"text",value:localStorage.getItem(HINT)||""}],ok:"Change password",
+  check:async v=>{
+   if(v.n1.length<8)return "Use at least 8 characters for the new password.";
+   if(v.n1!==v.n2)return "The new passwords don't match.";
+   if(v.hint&&v.hint.toLowerCase().includes(v.n1.toLowerCase()))return "The hint can't contain the password itself.";
+   try{await decryptData(JSON.parse(localStorage.getItem(STORE)),await derive(v.old,kdf.salt,kdf.iter))}catch(e){return "The current password is incorrect."}
+   try{const salt=crypto.getRandomValues(new Uint8Array(16)),k=await derive(v.n1,salt,NEW_ITER);nw={salt,k,rec:await encryptData(entries,k)}}catch(e){return "Couldn't re-encrypt the diary. Nothing was changed."}
+  }});
+ if(!r)return;
+ localStorage.setItem(STORE,JSON.stringify({salt:b64(nw.salt),iter:NEW_ITER,...nw.rec}));
+ key=nw.k;kdf={salt:nw.salt,iter:NEW_ITER};
+ if(r.hint.trim())localStorage.setItem(HINT,r.hint.trim());else localStorage.removeItem(HINT);
+ await ask({title:"Password changed ♡",text:"Your diary now uses the new password. Old backups still need the password they were made with.",ok:"OK",cancel:"Close"});
+};
+
+/* ---------- backup ---------- */
+$("backup").onclick=async()=>{
+ await flushSave();const rec=JSON.parse(localStorage.getItem(STORE));
+ const out={app:"private-diary",version:2,...rec};const h=localStorage.getItem(HINT);if(h)out.hint=h;
+ const name="diary-encrypted-backup-"+lk(new Date())+".json",text=JSON.stringify(out);
+ if(NATIVE){
+  try{const FS=Capacitor.registerPlugin("Filesystem"),SH=Capacitor.registerPlugin("Share");
+   const r=await FS.writeFile({path:name,data:text,directory:"CACHE",encoding:"utf8"});
+   await SH.share({title:"Diary backup",url:r.uri,dialogTitle:"Save your encrypted backup"})}
+  catch(e){const m=String((e&&e.message)||e);if(!/cancel|dismiss/i.test(m))ask({title:"Backup failed",text:"Couldn't export the backup: "+m,ok:"OK",cancel:"Close"})}
+  return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"application/json"}));
+ a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+async function restoreFile(file){
+ let data;try{data=JSON.parse(await file.text());if(["salt","iv","cipher"].some(k=>typeof data[k]!=="string"))throw 0}
+ catch(e){return ask({title:"Not a diary backup",text:"That file doesn't look like a valid diary backup. Nothing was changed.",ok:"OK",cancel:"Close"})}
+ const had=!!localStorage.getItem(STORE);if(key)await flushSave();let got;
+ const r=await ask({title:had?"Replace your diary?":"Restore backup?",
+  text:had?"⚠ This will REPLACE the diary currently saved on this computer with the backup. Entries not in the backup will be lost. If unsure, cancel and download a backup of your current diary first.":"This will load the backup into this computer.",
+  fields:[{id:"pw",label:"Password this backup was made with"}],ok:had?"Replace my diary":"Restore",danger:had,
+  check:async v=>{try{const salt=un64(data.salt),iter=data.iter||OLD_ITER,k=await derive(v.pw,salt,iter),ent=await decryptData(data,k);if(!Array.isArray(ent))throw 0;got={k,salt,iter,ent}}catch(e){return "That password doesn't open this backup."}}});
+ if(!r)return;
+ localStorage.setItem(STORE,JSON.stringify({salt:data.salt,iter:got.iter,iv:data.iv,cipher:data.cipher}));
+ if(typeof data.hint==="string"&&data.hint)localStorage.setItem(HINT,data.hint);
+ key=got.k;kdf={salt:got.salt,iter:got.iter};entries=got.ent;selected=null;filterDay=null;query="";$("search").value="";showApp();
+}
+["restore","restoreLock"].forEach(id=>$(id).onchange=async ev=>{const f=ev.target.files[0];ev.target.value="";if(f)await restoreFile(f)});
+
+/* ---------- customize ---------- */
+const BASE=["f07fae", "b04f7d", "fff4f8", "563747", "f0cbd9", "ffe6f0", "f9c9de", "f6b9d3", "fffafc", "f1b9d0", "a8507c", "ffd3e5", "f9b4d0", "eea4c3", "7d3558", "e8456f", "9b7183", "8b6c7b", "b02e55", "e8bfd0", "d1578b", "a73a6b", "ffc4dc", "ff93bf", "f2699f", "ff9cc5", "c5507f", "8a4768", "e3a9c1", "fde9f1", "f9d4e4", "fde3ee", "a43d5d", "e3a0b4", "ffeef2", "ffd8e1", "ffe6ec", "e1659a", "f5a4c6", "ffc3dc", "ffb3d3", "c4568a", "ffd0e2", "e07aa6", "d8528a", "fff9fb", "a07a8b", "fdeef4", "fbe0ec", "efc0d3", "9a7787", "f7dfe9"],SET="diary_settings_v1";
+const DEF={name:"My Diary",tag:"private thoughts & happy memories",emoji:"📔",hue:335,font:"cursive",spk:true};
+const FONTS={cursive:'"Segoe Script","Ink Free","Brush Script MT",cursive',serif:'Georgia,"Palatino Linotype",serif',clean:'"Segoe UI Variable","Segoe UI",sans-serif'};
+const HUES=[["Pink",335],["Lavender",270],["Sky",205],["Mint",150],["Lemon",48],["Peach",18]];
+let cfg={...DEF};try{const s=JSON.parse(localStorage.getItem(SET));if(s&&typeof s==="object")cfg={...DEF,...s}}catch(e){}
+function rot(hex,d){const r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.slice(3,5),16)/255,b=parseInt(hex.slice(5,7),16)/255;
+ const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,s=0;
+ if(mx!==mn){const c=mx-mn;s=l>.5?c/(2-mx-mn):c/(mx+mn);h=(mx===r?(g-b)/c+(g<b?6:0):mx===g?(b-r)/c+2:(r-g)/c+4)*60}
+ h=(h+d+360)%360;const a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1))))};
+ return"#"+[f(0),f(8),f(4)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function applyCfg(c=cfg){const R=document.documentElement.style;BASE.forEach((x,i)=>R.setProperty("--c"+i,"#"+x===rot("#"+x,0)&&c.hue===335?"#"+x:rot("#"+x,Number(c.hue)-335)));
+ R.setProperty("--hf",FONTS[c.font]||FONTS.cursive);
+ const n=(c.name||"").trim()||DEF.name;document.title=n;$("tbName").textContent=n;$("cvName").textContent=n;
+ $("cvTag").textContent=c.tag?"✦ "+c.tag+" ✦":"";const em=(c.emoji||"").trim()||DEF.emoji;$("tbIco").textContent=em;$("cvIco").textContent=em;
+ $("spk").classList.toggle("hidden",!c.spk);
+ document.querySelector("link[rel=icon]").href="data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>"+em+"</text></svg>")}
+function customize(){
+ const box=$("mbox"),w={...cfg};
+ box.innerHTML=`<h2>Customize ⚙</h2><p class="hint">Look-and-feel settings are saved on this computer and are not encrypted, so keep private things out of the name and tagline.</p>
+ <label>Diary name</label><input id="s_name" maxlength="30"><label>Tagline</label><input id="s_tag" maxlength="50">
+ <label>Cover emoji</label><input id="s_emoji" maxlength="4" style="max-width:90px">
+ <label>Color</label><div class="row" id="s_sw"></div><input id="s_hue" type="range" min="0" max="359" style="padding:0;margin-top:8px" aria-label="Custom color">
+ <label>Heading font</label><select id="s_font"><option value="cursive">Handwriting</option><option value="serif">Classic serif</option><option value="clean">Clean modern</option></select>
+ <label style="display:flex;gap:8px;align-items:center"><input id="s_spk" type="checkbox" style="width:auto"> Twinkling sparkles</label>
+ <div class="row" style="margin-top:14px"><button class="gl" id="s_ok">Save</button><button class="gl soft" id="s_reset">Reset</button><button class="gl soft" id="s_cancel">Cancel</button></div>`;
+ const f={name:$("s_name"),tag:$("s_tag"),emoji:$("s_emoji"),hue:$("s_hue"),font:$("s_font"),spk:$("s_spk")};
+ const fill=()=>{f.name.value=w.name;f.tag.value=w.tag;f.emoji.value=w.emoji;f.hue.value=w.hue;f.font.value=w.font;f.spk.checked=!!w.spk};
+ const live=()=>{w.name=f.name.value;w.tag=f.tag.value;w.emoji=f.emoji.value;w.hue=Number(f.hue.value);w.font=f.font.value;w.spk=f.spk.checked;applyCfg(w)};
+ HUES.forEach(([n,hu])=>{const b=document.createElement("button");b.title=n;b.setAttribute("aria-label",n);b.style.cssText="width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #0003;background:hsl("+hu+",75%,72%)";
+  b.onclick=()=>{f.hue.value=hu;live()};$("s_sw").append(b)});
+ Object.values(f).forEach(i=>{i.oninput=live;i.onchange=live});fill();
+ const close=()=>$("modal").classList.add("hidden");
+ $("s_ok").onclick=()=>{live();cfg={...w};try{localStorage.setItem(SET,JSON.stringify(cfg))}catch(e){}close()};
+ $("s_cancel").onclick=()=>{applyCfg(cfg);close()};
+ $("s_reset").onclick=()=>{Object.assign(w,DEF);fill();applyCfg(w)};
+ box.onkeydown=e=>{if(e.key==="Escape"){applyCfg(cfg);close()}};
+ $("modal").classList.remove("hidden");f.name.focus();
+}
+document.querySelectorAll(".cust").forEach(b=>b.onclick=customize);
+applyCfg();
+
+let hideT=null;
+document.addEventListener("visibilitychange",()=>{if(document.hidden){if(key)flushSave();if(NATIVE&&key)hideT=setTimeout(lockNow,60000)}else clearTimeout(hideT)});
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+/* ---------- sparkles ---------- */
+(()=>{const s=$("spk"),g=["✦","✧","♡","✦","♥"];for(let i=0;i<22;i++){const e=document.createElement("span");e.textContent=g[i%g.length];
+ e.style.cssText="left:"+Math.random()*100+"%;top:"+Math.random()*100+"%;font-size:"+(10+Math.random()*18)+"px;animation-delay:"+Math.random()*3+"s";s.append(e)}})();
+</script>
+</body></html>
